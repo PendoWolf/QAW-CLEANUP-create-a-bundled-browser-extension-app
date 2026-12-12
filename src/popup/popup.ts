@@ -1,3 +1,4 @@
+import "../shared/pendo-init";
 import { deleteNote, findNote, listNotes, saveNote, shortUrl } from "../shared/notes-store";
 
 const currentPage = document.querySelector<HTMLParagraphElement>("#current-page")!;

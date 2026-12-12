@@ -19,5 +19,18 @@
       "run_at": "document_idle"
     }
   ],
-  "permissions": ["storage", "tabs"]
+  "permissions": ["storage", "tabs"],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "guide.css",
+        "pendo.debugger.min.js",
+        "debugger-plugin.min.js",
+        "pendo.preview.min.js",
+        "replay.worker.min.js",
+        "fonts/*"
+      ],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ]
 }
