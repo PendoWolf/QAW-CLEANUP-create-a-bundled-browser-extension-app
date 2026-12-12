@@ -1,4 +1,5 @@
 import { deleteNote, findNote, listNotes, saveNote, shortUrl } from "../shared/notes-store";
+import { trackEvent } from "../shared/pendo-track";
 
 const currentPage = document.querySelector<HTMLParagraphElement>("#current-page")!;
 const noteText = document.querySelector<HTMLTextAreaElement>("#note-text")!;
@@ -46,11 +47,17 @@ saveButton.addEventListener("click", async () => {
     status.textContent = "Write something first.";
     return;
   }
+  const existingNote = await findNote(activeTab.url);
   await saveNote({
     url: activeTab.url,
     title: activeTab.title ?? activeTab.url,
     text,
     savedAt: Date.now(),
+  });
+  // Track Event: the note for the current tab is now stored.
+  trackEvent("Note saved", {
+    note_length: text.length,
+    is_new_note: !existingNote,
   });
   status.textContent = "Note saved.";
   await chrome.runtime.sendMessage({ type: "notes-changed" });
@@ -59,7 +66,14 @@ saveButton.addEventListener("click", async () => {
 
 deleteButton.addEventListener("click", async () => {
   if (!activeTab?.url) return;
+  const existingNote = await findNote(activeTab.url);
   await deleteNote(activeTab.url);
+  if (existingNote) {
+    // Track Event: a stored note for the current tab was removed.
+    trackEvent("Current tab note deleted", {
+      note_length: existingNote.text.length,
+    });
+  }
   noteText.value = "";
   status.textContent = "Note deleted.";
   await chrome.runtime.sendMessage({ type: "notes-changed" });
