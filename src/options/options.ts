@@ -1,3 +1,4 @@
+import "../shared/pendo-init";
 import { clearNotes, deleteNote, listNotes, shortUrl } from "../shared/notes-store";
 
 const SETTINGS_KEY = "showBanner";

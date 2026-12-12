@@ -7,11 +7,18 @@
   "scripts": {
     "dev": "vite build --watch --mode development",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build"
+    "predev": "npm run pendo:prepare",
+    "prebuild": "npm run pendo:prepare",
+    "build": "tsc --noEmit && vite build",
+    "postbuild": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=9fc33b8a-2486-45bf-97a7-3772611e78a6 --env=io --endpoint=https://data.pendo-dev.pendo-dev.com",
+    "pendo:prepare": "pendo copy --dest=public && pendo build create --manifest=.pendo-build/manifest.json --output=src/shared/pendo-build.js"
   },
   "devDependencies": {
     "@types/chrome": "0.0.270",
     "typescript": "5.5.4",
     "vite": "5.4.10"
+  },
+  "dependencies": {
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.353.0.tgz"
   }
 }

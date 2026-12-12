@@ -1,3 +1,13 @@
 node_modules/
 dist/
 *.zip
+
+# Pendo Web SDK files written by the prebuild script
+public/guide.css
+public/pendo.debugger.min.js
+public/debugger-plugin.min.js
+public/pendo.preview.min.js
+public/replay.worker.min.js
+public/fonts/
+src/shared/pendo-build.js
+.pendo-build/
