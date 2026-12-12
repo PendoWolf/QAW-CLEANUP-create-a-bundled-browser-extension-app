@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>QAW Tab Notes</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <h1>QAW Tab Notes</h1>
+        <p id="current-page" class="muted">Loading the current tab…</p>
+      </header>
+
+      <label for="note-text">Note for this page</label>
+      <textarea id="note-text" rows="4" placeholder="Write a note for this page"></textarea>
+
+      <div class="actions">
+        <button id="save-note" type="button">Save note</button>
+        <button id="delete-note" type="button" class="secondary">Delete note</button>
+      </div>
+      <p id="status" role="status" class="muted"></p>
+
+      <section>
+        <h2>Recent notes</h2>
+        <ul id="recent-notes"></ul>
+      </section>
+
+      <footer>
+        <button id="open-options" type="button" class="link">All notes and settings</button>
+      </footer>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

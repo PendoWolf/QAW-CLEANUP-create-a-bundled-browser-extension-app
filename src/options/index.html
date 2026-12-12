@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>QAW Tab Notes - All notes</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="options">
+      <h1>All notes</h1>
+      <p class="muted">Every note you have saved, newest first.</p>
+
+      <label for="search-notes">Search notes</label>
+      <input id="search-notes" type="search" placeholder="Search by page or text" />
+
+      <table>
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Note</th>
+            <th>Saved</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="notes-table"></tbody>
+      </table>
+
+      <h2>Settings</h2>
+      <label class="checkbox">
+        <input id="show-banner" type="checkbox" />
+        Show a banner on pages that have a note
+      </label>
+      <button id="clear-notes" type="button" class="danger">Delete all notes</button>
+      <p id="status" role="status" class="muted"></p>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

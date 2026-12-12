@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #1f2933;
+}
+.options {
+  max-width: 760px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 6px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.checkbox {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+button.danger {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: #dc2626;
+  color: #fff;
+  cursor: pointer;
+}
+.muted {
+  margin: 0;
+  color: #6b7280;
+}

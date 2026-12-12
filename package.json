@@ -1,0 +1,17 @@
+{
+  "name": "qaw-tab-notes-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QAW Tab Notes: a Manifest V3 Chrome extension, bundled with Vite from src/ into dist/.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.270",
+    "typescript": "5.5.4",
+    "vite": "5.4.10"
+  }
+}
