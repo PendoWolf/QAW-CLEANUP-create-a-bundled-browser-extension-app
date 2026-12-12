@@ -1,4 +1,5 @@
 import { clearNotes, deleteNote, listNotes, shortUrl } from "../shared/notes-store";
+import { trackEvent } from "../shared/pendo-track";
 
 const SETTINGS_KEY = "showBanner";
 
@@ -31,6 +32,11 @@ async function renderNotes(): Promise<void> {
       remove.textContent = "Delete";
       remove.addEventListener("click", async () => {
         await deleteNote(note.url);
+        // Track Event: one note was removed from the All notes table.
+        trackEvent("Note deleted from the list", {
+          note_length: note.text.length,
+          search_active: query.length > 0,
+        });
         await chrome.runtime.sendMessage({ type: "notes-changed" });
         await renderNotes();
       });
@@ -51,12 +57,17 @@ searchInput.addEventListener("input", () => void renderNotes());
 
 showBanner.addEventListener("change", async () => {
   await chrome.storage.sync.set({ [SETTINGS_KEY]: showBanner.checked });
+  // Track Event: the banner preference is now stored.
+  trackEvent("Banner setting saved", { banner_enabled: showBanner.checked });
   status.textContent = showBanner.checked ? "Banner turned on." : "Banner turned off.";
 });
 
 clearButton.addEventListener("click", async () => {
   if (!confirm("Delete every note?")) return;
+  const deletedCount = (await listNotes()).length;
   await clearNotes();
+  // Track Event: every note was cleared after the confirmation.
+  trackEvent("All notes deleted", { notes_deleted: deletedCount });
   await chrome.runtime.sendMessage({ type: "notes-changed" });
   status.textContent = "All notes deleted.";
   await renderNotes();
